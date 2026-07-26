@@ -4,11 +4,11 @@ import { Req } from '@nestjs/common';
 
 @Controller()
 export class AppController {
-  constructor(private readonly appService: AppService) { }
+  constructor(private readonly appService: AppService) {}
 
   @Get('/home/:id')
   getHello(@Body() requestAtt: any, @Req() req: any): string {
-    console.log({ requestAtt, id: req.params })
+    console.log({ requestAtt, id: req.params });
     return this.appService.getHello();
   }
 }
