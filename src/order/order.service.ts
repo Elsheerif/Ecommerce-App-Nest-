@@ -5,22 +5,35 @@ import { UpdateOrderDto } from './dto/update-order.dto';
 @Injectable()
 export class OrderService {
   create(createOrderDto: CreateOrderDto) {
-    return 'This action adds a new order';
+    return {
+      message: 'Order created successfully',
+      order: createOrderDto,
+    };
   }
 
   findAll() {
-    return `This action returns all order`;
+    return [];
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} order`;
+    return {
+      id,
+      message: 'Order details',
+    };
   }
 
   update(id: number, updateOrderDto: UpdateOrderDto) {
-    return `This action updates a #${id} order`;
+    return {
+      id,
+      message: 'Order updated successfully',
+      order: updateOrderDto,
+    };
   }
 
   remove(id: number) {
-    return `This action removes a #${id} order`;
+    return {
+      id,
+      message: 'Order removed successfully',
+    };
   }
 }

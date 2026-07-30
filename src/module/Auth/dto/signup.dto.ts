@@ -4,18 +4,14 @@ import {
   IsEnum,
   IsNotEmpty,
   IsPhoneNumber,
+  IsOptional,
   IsString,
   Length,
   Matches,
   ValidateIf,
 } from 'class-validator';
 import { Match } from '../../../common/validators/match.decorator';
-
-export enum Gender {
-  Male = 'male',
-  Female = 'female',
-  Other = 'other',
-}
+import { Gender, UserRole } from '../../../user/entities/user.entity';
 
 export class SignupDto {
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
@@ -44,7 +40,7 @@ export class SignupDto {
   @Match('password', {
     message: 'Confirm password must match password',
   })
-  confirmpassword!: string;
+  confirmPassword!: string;
 
   @IsEnum(Gender, {
     message: 'Gender must be one of: male, female, other',
@@ -59,4 +55,10 @@ export class SignupDto {
     message: 'Phone must be a valid phone number',
   })
   phone?: string;
+
+  @IsOptional()
+  @IsEnum(UserRole, {
+    message: 'Role must be user or admin',
+  })
+  role?: UserRole;
 }

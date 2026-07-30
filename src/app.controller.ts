@@ -1,14 +1,17 @@
-import { Body, Controller, Get } from '@nestjs/common';
+import { Controller, Get } from '@nestjs/common';
 import { AppService } from './app.service';
-import { Req } from '@nestjs/common';
 
 @Controller()
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
-  @Get('/home/:id')
-  getHello(@Body() requestAtt: any, @Req() req: any): string {
-    console.log({ requestAtt, id: req.params });
+  @Get()
+  getHello() {
     return this.appService.getHello();
+  }
+
+  @Get('execution-order')
+  getExecutionOrder() {
+    return this.appService.getExecutionOrder();
   }
 }
